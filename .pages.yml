@@ -1,0 +1,119 @@
+# Upload to the repository root as .pages.yml
+media:
+  input: assets/img/illustrations
+  output: /assets/img/illustrations
+  rename: safe
+  categories: [image]
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: artworks
+    label: Artwork Manager
+    type: file
+    path: config/artworks.json
+    format: json
+    list: true
+    fields:
+      - name: id
+        label: Artwork ID
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+          message: Use lowercase letters, numbers and hyphens.
+        description: "Use a unique ID, for example blue-motorcycle. Keep existing IDs unchanged so shared links still work."
+      - name: title
+        label: Artwork Title
+        type: string
+        required: true
+      - name: year
+        label: Year
+        type: number
+        description: "Leave blank if unknown."
+      - name: categories
+        label: Categories
+        type: select
+        options:
+          multiple: true
+          values: [Automotive, Fantasy, Vector, Character, Apparel, Poster, Cover Art, Illustration]
+      - name: description
+        label: Description
+        type: text
+      - name: technique
+        label: Technique
+        type: string
+      - name: featured
+        label: Show on Home
+        type: boolean
+        default: false
+      - name: cover
+        label: Cover Image
+        type: image
+        required: true
+      - name: slides
+        label: Artwork Slides
+        type: object
+        description: "Put the final artwork first, followed by up to four process images."
+        list:
+          max: 5
+          collapsible:
+            collapsed: true
+            summary: "{index}. {label}"
+        fields:
+          - name: src
+            label: Image
+            type: image
+            required: true
+          - name: label
+            label: Slide Label
+            type: string
+            default: Final artwork
+
+  - name: site-settings
+    label: Profile & Contact
+    type: file
+    path: config/index.json
+    format: json
+    fields:
+      - name: config
+        label: Website Settings
+        type: object
+        fields:
+          - name: profile
+            label: Profile
+            type: object
+            fields:
+              - name: tagline
+                label: Tagline
+                type: string
+              - name: services
+                label: Services
+                type: string
+                list: true
+              - name: experience
+                label: Experience
+                type: string
+              - name: tools
+                label: Tools
+                type: string
+                list: true
+          - name: links
+            label: Contact & Social Links
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{type}"
+            fields:
+              - name: type
+                label: Platform ID
+                type: string
+                required: true
+                description: "Keep existing IDs: email, behance, instagram, thumblr, pinterest, whatsapp, fiverr, upwork."
+              - name: link
+                label: URL
+                type: string
+                required: true
