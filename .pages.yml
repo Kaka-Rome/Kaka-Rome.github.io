@@ -45,8 +45,16 @@ content:
       - name: technique
         label: Technique
         type: string
+      - name: workType
+        label: Work Type
+        type: select
+        options:
+          values: [Client work, Personal, Fan art]
+      - name: client
+        label: Client Name
+        type: string
       - name: featured
-        label: Show on Home
+        label: Show on Home (first 8 in list order)
         type: boolean
         default: false
       - name: cover
@@ -117,3 +125,91 @@ content:
                 label: URL
                 type: string
                 required: true
+
+  - name: studio
+    label: Status & Services
+    type: file
+    path: config/studio.json
+    format: json
+    fields:
+      - name: status
+        label: Commission Status
+        type: select
+        required: true
+        options:
+          values: [open, limited, closed]
+      - { name: statusNote, label: Status Note, type: string }
+      - { name: headline, label: Home Headline, type: string }
+      - { name: intro, label: Home Intro, type: text }
+      - { name: about, label: About Paragraphs, type: text, list: true }
+      - name: services
+        label: Services
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: delivery, label: Delivery Time, type: string }
+          - { name: price, label: Starting Price, type: string }
+      - name: steps
+        label: Order Steps
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+      - name: faq
+        label: FAQ
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{question}"
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: answer, label: Answer, type: text }
+      - name: testimonials
+        label: Testimonials (real ones only)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - { name: quote, label: Quote, type: text }
+          - { name: name, label: Client Name, type: string }
+
+  - name: projects
+    label: Project Manager
+    type: file
+    path: config/projects.json
+    format: json
+    list: true
+    fields:
+      - { name: id, label: Project ID (lowercase-with-hyphens), type: string, required: true }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: client, label: Client Name, type: string }
+      - { name: role, label: My Role, type: string }
+      - { name: year, label: Year, type: number }
+      - { name: published, label: Show on Website, type: boolean }
+      - { name: cover, label: Cover Image, type: image }
+      - { name: summary, label: Summary, type: text }
+      - { name: brief, label: Client Brief, type: text }
+      - name: process
+        label: Process Steps
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: title, label: Step Title, type: string }
+          - { name: text, label: Explanation, type: text }
+          - { name: image, label: Image, type: image }
+      - { name: result, label: Result, type: text }
